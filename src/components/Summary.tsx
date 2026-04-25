@@ -41,8 +41,7 @@ export default function Summary() {
           deploying AI models for image/video generation on serverless GPUs.
           Excel in troubleshooting complex systems, rapidly prototyping
           full-stack web apps with AI tools like Claude and Cursor, and
-          automating content creation—perfect for Vibe Coder roles on platforms
-          like Wayfinder OS. Bias for action, high ambiguity tolerance, and
+          automating content creation. Bias for action, high ambiguity tolerance, and
           proven ability to learn fast while tracing root causes across
           interconnected systems.
         </p>

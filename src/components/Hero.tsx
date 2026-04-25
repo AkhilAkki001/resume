@@ -44,8 +44,6 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
         >
           <span>AI Systems Engineer & Vibe Coder</span>
-          <span>Warangal, Telangana</span>
-          <span>Available CST</span>
         </motion.p>
 
         <motion.div
@@ -75,16 +73,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        className="scroll-indicator"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-      >
-        <div className="mouse" />
-        <span>Scroll</span>
-      </motion.div>
     </header>
   );
 }
