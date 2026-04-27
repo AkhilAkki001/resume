@@ -4,6 +4,7 @@ import Summary from "@/components/Summary";
 import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
+import SnowParticles from "@/components/SnowParticles";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
 
       <main>
+        <SnowParticles />
         <Summary />
         <Experience />
         <Skills />

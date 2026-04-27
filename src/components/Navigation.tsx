@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ThemeToggle from "./ThemeToggle";
+
 
 export default function Navigation() {
   const navLinks = [
@@ -36,14 +36,7 @@ export default function Navigation() {
           {link.label}
         </motion.a>
       ))}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1.4 + navLinks.length * 0.1 }}
-        style={{ display: "flex", justifyContent: "center", marginTop: "0.25rem" }}
-      >
-        <ThemeToggle />
-      </motion.div>
+
     </motion.nav>
   );
 }

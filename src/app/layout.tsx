@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-import ThemeProvider from "@/components/ThemeProvider";
+
 
 export const metadata: Metadata = {
   title: "Akhil Gurijala - AI Systems Engineer & Vibe Coder",
@@ -38,9 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   );
