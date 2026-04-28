@@ -1,124 +1,62 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import CustomCursor from "@/components/CustomCursor";
+import RainParticles from "@/components/RainParticles";
 
-interface ParticleData {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  duration: number;
-  delay: number;
-}
+const FluidRipple = dynamic(() => import("@/components/FluidRipple"), { ssr: false });
 
 export default function Hero() {
   return (
-    <header className="hero" id="top">
-      {/* Background orbs */}
-      <div className="hero-bg">
-        <div className="orb orb-1" />
-        <div className="orb orb-2" />
-        <div className="orb orb-3" />
-      </div>
+    <header className="hero hero-fluid" id="top">
+      <FluidRipple />
+      <RainParticles />
+      <CustomCursor />
 
-      {/* Floating particles */}
-      <Particles />
+      {/* Hidden semantic title for SEO/accessibility — visual title is baked into the ripple canvas */}
+      <h1 className="visually-hidden">Akhil Gurijala — AI Systems Engineer &amp; Vibe Coder</h1>
 
-      <div className="hero-content">
-        <motion.h1
-          initial={{ opacity: 0, y: 50, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{
-            duration: 1,
-            ease: [0.25, 0.46, 0.45, 0.94],
-          }}
-        >
-          Akhil Gurijala
-        </motion.h1>
-
-        <motion.p
-          className="subtitle"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          <span>AI Systems Engineer & Vibe Coder</span>
-        </motion.p>
-
+      <div className="hero-fluid-overlay">
         <motion.div
-          className="contact-row"
+          className="contact-blobs"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <motion.a
             href="tel:+918328573075"
-            className="contact-chip"
-            whileHover={{ scale: 1.05, y: -4 }}
-            whileTap={{ scale: 0.95 }}
+            className="contact-blob"
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.92 }}
+            aria-label="Call +91 8328573075"
           >
-            <i className="fas fa-phone" />
-            +91 8328573075
+            <span className="contact-blob-inner">
+              <i className="fas fa-phone" />
+            </span>
+            <span className="contact-blob-label">+91 8328573075</span>
+            {/* Animated ring pulses */}
+            <span className="contact-blob-ring contact-blob-ring-1" />
+            <span className="contact-blob-ring contact-blob-ring-2" />
           </motion.a>
+
           <motion.a
             href="mailto:akhilgurijala1@gmail.com"
-            className="contact-chip"
-            whileHover={{ scale: 1.05, y: -4 }}
-            whileTap={{ scale: 0.95 }}
+            className="contact-blob"
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.92 }}
+            aria-label="Email akhilgurijala1@gmail.com"
           >
-            <i className="fas fa-envelope" />
-            akhilgurijala1@gmail.com
+            <span className="contact-blob-inner">
+              <i className="fas fa-envelope" />
+            </span>
+            <span className="contact-blob-label">akhilgurijala1@gmail.com</span>
+            {/* Animated ring pulses */}
+            <span className="contact-blob-ring contact-blob-ring-1" />
+            <span className="contact-blob-ring contact-blob-ring-2" />
           </motion.a>
         </motion.div>
       </div>
-
     </header>
-  );
-}
-
-function Particles() {
-  const [particles, setParticles] = useState<ParticleData[]>([]);
-
-  useEffect(() => {
-    setParticles(
-      Array.from({ length: 30 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 1,
-        duration: Math.random() * 15 + 10,
-        delay: Math.random() * 5,
-      }))
-    );
-  }, []);
-
-  if (particles.length === 0) return null;
-
-  return (
-    <>
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="particle"
-          style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.size,
-            height: p.size,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.1, 0.5, 0.1],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-    </>
   );
 }

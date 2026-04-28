@@ -13,14 +13,16 @@ interface AnimatedSectionProps {
 const sectionVariants = {
   hidden: {
     opacity: 0,
-    y: 50,
+    y: 60,
+    filter: "blur(8px)",
   },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1] as [number, number, number, number], // Custom cubic bezier for a smoother, modern deceleration
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
     },
   },
 };
@@ -64,7 +66,7 @@ interface StaggerContainerProps {
 export function StaggerContainer({
   children,
   className,
-  staggerDelay = 0.15,
+  staggerDelay = 0.12,
 }: StaggerContainerProps) {
   return (
     <motion.div
@@ -78,7 +80,7 @@ export function StaggerContainer({
           opacity: 1,
           transition: {
             staggerChildren: staggerDelay,
-            delayChildren: 0.1,
+            delayChildren: 0.15,
           },
         },
       }}
@@ -88,7 +90,7 @@ export function StaggerContainer({
   );
 }
 
-// Individual stagger child item
+// Individual stagger child item — now with subtle rotation for depth
 interface StaggerItemProps {
   children: ReactNode;
   className?: string;
@@ -101,13 +103,15 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
       variants={{
         hidden: {
           opacity: 0,
-          y: 30,
-          scale: 0.98,
+          y: 40,
+          scale: 0.96,
+          filter: "blur(6px)",
         },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
+          filter: "blur(0px)",
           transition: {
             duration: 0.7,
             ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
